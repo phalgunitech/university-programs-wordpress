@@ -33,3 +33,34 @@ The supplied homepage styles and image assets are retained. Programme listing/de
 ## AI disclosure
 
 OpenAI Codex was used to assist with scaffolding, implementation, and documentation. All generated code should be reviewed and tested in the target WordPress environment.
+
+## Git workflow
+
+The repository follows the required promotion path:
+
+```text
+feature/programs-module → dev → uat → main
+```
+
+Merged pull requests:
+
+- Feature/programs module → dev
+- Dev → uat
+- Uat → main
+
+## Sample tracking events
+
+The following examples represent events from different tracked elements:
+
+```jsonl
+{"timestamp":"2026-11-27T10:00:00+00:00","page_url":"/programmes/","payload":{"type":"click","event":"link","link":{"label":"program-card"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentCard"}}}
+{"timestamp":"2026-11-27T10:01:00+00:00","page_url":"/programmes/","payload":{"type":"click","event":"link","link":{"label":"filter-all"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentFilter"}}}
+{"timestamp":"2026-11-27T10:02:00+00:00","page_url":"/programmes/undergraduate/","payload":{"type":"click","event":"link","link":{"label":"filter-undergraduate"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentFilter"}}}
+{"timestamp":"2026-11-27T10:03:00+00:00","page_url":"/programmes/postgraduate/","payload":{"type":"click","event":"link","link":{"label":"filter-postgraduate"},"content_data":{"sectionName":"programme-listing","uiComponent":"componentFilter"}}}
+{"timestamp":"2026-11-27T10:04:00+00:00","page_url":"/programmes/computer-science/","payload":{"type":"click","event":"link","link":{"label":"home"},"content_data":{"sectionName":"breadcrumbs","uiComponent":"componentLink"}}}
+{"timestamp":"2026-11-27T10:05:00+00:00","page_url":"/programmes/computer-science/","payload":{"type":"click","event":"link","link":{"label":"back-to-programmes"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentLink"}}}
+{"timestamp":"2026-11-27T10:06:00+00:00","page_url":"/programmes/computer-science/","payload":{"type":"click","event":"link","link":{"label":"program-type"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentLink"}}}
+{"timestamp":"2026-11-27T10:07:00+00:00","page_url":"/programmes/computer-science/","payload":{"type":"click","event":"link","link":{"label":"apply-now"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentLink"}}}
+{"timestamp":"2026-11-27T10:08:00+00:00","page_url":"/programmes/computer-science/","payload":{"type":"click","event":"button","button":{"label":"open-enquiry-form"},"content_data":{"sectionName":"programme-overview","uiComponent":"componentButton"}}}
+{"timestamp":"2026-11-27T10:09:00+00:00","page_url":"/","payload":{"type":"click","event":"link","link":{"label":"apply-now"},"content_data":{"sectionName":"homepage","uiComponent":"componentLink"}}}
+```
