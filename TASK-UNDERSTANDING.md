@@ -1,6 +1,6 @@
 # Task Understanding
 
-The goal is to turn the supplied University of Aberdeen Mumbai frontend into a WordPress site and add a complete Programs module. The homepage should preserve the supplied visual system and responsive behavior. Programmes will be managed as a custom post type and grouped with Undergraduate/Postgraduate taxonomy terms. Editors will enter academic year, duration, and repeatable content sections through a custom React-compatible admin panel. Visitors will browse filtered listings and detailed programme pages through clean `/programmes` routes. Important links, cards, filters, and buttons will send validated click events to a WordPress REST endpoint and a protected uploads log.
+The goal is to turn the supplied University of Aberdeen Mumbai frontend into a WordPress site and add a complete Programs module. The homepage should preserve the supplied visual system and responsive behavior. Programmes will be managed as a custom post type and grouped with Undergraduate/Postgraduate taxonomy terms. Editors will enter academic year, duration, and repeatable content sections through a custom WordPress admin panel. Visitors will browse filtered listings and detailed programme pages through clean `/programmes` routes. Important links, cards, filters, and buttons will send validated click events to a WordPress REST endpoint and a protected uploads log.
 
 ## Planned work
 
@@ -12,7 +12,7 @@ The goal is to turn the supplied University of Aberdeen Mumbai frontend into a W
 
 ## Architecture
 
-The theme owns appearance and templates. The plugin owns data, admin behavior, routing, tracking, and seed tooling. This keeps the Programs feature portable across themes.
+The classic theme owns appearance, templates, data registration, admin behavior, routing, tracking, and seed tooling. No custom or third-party plugin is required.
 
 ## Assumptions and risks
 
