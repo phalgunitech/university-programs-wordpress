@@ -1,34 +1,17 @@
 <?php
 /**
- * Plugin Name: University Programs Module
- * Description: Programs content model, admin fields, routing, sample data, and click tracking.
- * Version: 1.0.0
+ * Programs functionality for the University Mumbai classic theme.
  */
 
 defined( 'ABSPATH' ) || exit;
 
 define( 'UPM_VERSION', '1.0.0' );
-define( 'UPM_FILE', __FILE__ );
-define( 'UPM_DIR', plugin_dir_path( __FILE__ ) );
 
-require_once UPM_DIR . 'includes/post-type.php';
-require_once UPM_DIR . 'includes/meta.php';
-require_once UPM_DIR . 'includes/routing.php';
-require_once UPM_DIR . 'includes/tracking.php';
-require_once UPM_DIR . 'includes/seeder.php';
-
-register_activation_hook( __FILE__, 'upm_activate' );
-function upm_activate() {
-	upm_register_program_content();
-	upm_register_program_meta();
-	upm_register_program_routes();
-	flush_rewrite_rules();
-}
-
-register_deactivation_hook( __FILE__, 'upm_deactivate' );
-function upm_deactivate() {
-	flush_rewrite_rules();
-}
+require_once get_theme_file_path( 'includes/post-type.php' );
+require_once get_theme_file_path( 'includes/meta.php' );
+require_once get_theme_file_path( 'includes/routing.php' );
+require_once get_theme_file_path( 'includes/tracking.php' );
+require_once get_theme_file_path( 'includes/seeder.php' );
 
 add_action( 'init', 'upm_register_program_content' );
 add_action( 'init', 'upm_register_program_meta' );
@@ -38,18 +21,25 @@ add_action( 'add_meta_boxes_program', 'upm_add_program_meta_box' );
 add_action( 'save_post_program', 'upm_save_program_meta', 10, 2 );
 add_action( 'admin_enqueue_scripts', 'upm_enqueue_admin_assets' );
 add_action( 'wp_enqueue_scripts', 'upm_enqueue_tracking_asset' );
+add_action( 'after_switch_theme', 'upm_flush_theme_rewrites' );
+
+function upm_flush_theme_rewrites() {
+	upm_register_program_content();
+	upm_register_program_routes();
+	flush_rewrite_rules();
+}
 
 function upm_enqueue_admin_assets( $hook ) {
 	if ( ! in_array( $hook, array( 'post-new.php', 'post.php' ), true ) || 'program' !== get_current_screen()->post_type ) {
 		return;
 	}
 	wp_enqueue_media();
-	wp_enqueue_script( 'upm-admin', plugins_url( 'admin/admin.js', __FILE__ ), array( 'wp-element', 'wp-api-fetch' ), UPM_VERSION, true );
-	wp_enqueue_style( 'upm-admin', plugins_url( 'admin/admin.css', __FILE__ ), array(), UPM_VERSION );
+	wp_enqueue_script( 'upm-admin', get_theme_file_uri( 'admin/admin.js' ), array( 'wp-element', 'wp-api-fetch' ), UPM_VERSION, true );
+	wp_enqueue_style( 'upm-admin', get_theme_file_uri( 'admin/admin.css' ), array(), UPM_VERSION );
 }
 
 function upm_enqueue_tracking_asset() {
-	wp_enqueue_script( 'upm-tracking', plugins_url( 'assets/tracking.js', __FILE__ ), array(), UPM_VERSION, true );
+	wp_enqueue_script( 'upm-tracking', get_theme_file_uri( 'assets/tracking.js' ), array(), UPM_VERSION, true );
 	wp_localize_script( 'upm-tracking', 'upmTracking', array( 'endpoint' => rest_url( 'programs/v1/track' ) ) );
 }
 
