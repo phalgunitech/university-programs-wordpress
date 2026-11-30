@@ -4,16 +4,16 @@ This submission integrates the supplied static University Website frontend with 
 
 ## Structure
 
-- `wp-content/themes/university-mumbai` – theme templates and supplied visual assets.
-- `wp-content/plugins/programs-module` – Programs CPT, taxonomy, metadata, React-compatible admin editor, routing, seeder, tracking REST endpoint, and frontend tracking script.
+- `wp-content/themes/university-mumbai` – classic theme templates, supplied visual assets, and all Programs functionality.
+- `wp-content/themes/university-mumbai/includes` – CPT, taxonomy, metadata, routing, seeder, tracking REST endpoint, and shared helpers.
 
 ## Setup
 
 1. Copy `wp-content` into a WordPress installation.
-2. Activate **University Mumbai** and **University Programs Module**.
+2. Activate the **University Mumbai** classic theme. No custom or third-party plugin is required.
 3. Visit Settings → Permalinks and save once if needed.
 4. Add programs manually, or visit `/wp-admin/edit.php?post_type=program&upm_seed=1&_wpnonce=...` after generating a nonce for the seeded data utility.
-5. Build the admin source with `npm install && npm run build` inside `wp-content/plugins/programs-module` when Node tooling is available. The checked-in runtime admin script means the editor remains available in the provided package.
+5. If using the optional admin build, run `npm install && npm run build` inside `wp-content/themes/university-mumbai`. The Programs functionality is loaded by the theme.
 
 ## Routes
 
@@ -28,7 +28,7 @@ Tracked elements use the shared `upm_track_attr()` PHP helper. Events are sent t
 
 ## Decisions and limitations
 
-The supplied homepage styles and image assets are retained. Programme listing/detail pages use the same palette and card language, and use native WordPress templates plus vanilla event delegation. A production deployment could additionally add a REST nonce for authenticated tracking, a real enquiry submission handler, and a server-side WXR export containing uploaded media.
+The supplied homepage styles and image assets are retained. A classic theme was selected because the task is centered on PHP templates, a custom post type, metadata, routing, and a theme-owned backend. Programme listing/detail pages use the same palette and card language, and use native WordPress templates plus vanilla event delegation. A production deployment could additionally add a REST nonce for authenticated tracking, a real enquiry submission handler, and a server-side WXR export containing uploaded media.
 
 ## AI disclosure
 

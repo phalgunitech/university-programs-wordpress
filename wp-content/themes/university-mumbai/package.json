@@ -1,0 +1,1 @@
+{"name":"university-mumbai-theme","private":true,"scripts":{"build":"wp-scripts build src/index.js --output-path=build"},"devDependencies":{"@wordpress/scripts":"latest"}}
